@@ -77,7 +77,7 @@ class PostRepositoryFileImpl(private val context: Context) : PostRepository {
         saveData()
     }
 
-    override fun save(post: Post) {
+    override fun save(post: Post): Post {
         posts = if (post.id == 0L) {
             // Создание нового поста
             val newPost = post.copy(
@@ -103,7 +103,9 @@ class PostRepositoryFileImpl(private val context: Context) : PostRepository {
         }
         _data.value = posts
         saveData()
+        return TODO("Provide the return value")
     }
+
 
     override fun removeById(id: Long) {
         posts = posts.filter { it.id != id }

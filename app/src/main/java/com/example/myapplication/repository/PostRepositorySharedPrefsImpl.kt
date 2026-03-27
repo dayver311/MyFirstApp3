@@ -70,7 +70,7 @@ class PostRepositorySharedPrefsImpl(private val context: Context) : PostReposito
         saveData()
     }
 
-    override fun save(post: Post) {
+    override fun save(post: Post): Post {
         posts = if (post.id == 0L) {
             val newPost = post.copy(
                 id = nextId++,
@@ -94,6 +94,7 @@ class PostRepositorySharedPrefsImpl(private val context: Context) : PostReposito
         }
         _data.value = posts
         saveData()
+        return TODO("Provide the return value")
     }
 
     override fun removeById(id: Long) {
@@ -154,7 +155,8 @@ class PostRepositorySharedPrefsImpl(private val context: Context) : PostReposito
                         "Воронка для удобства (можно обойтись обрезанной пластиковой бутылкой).\n" +
                         "Подходящее масло для замены.\n" +
                         "Новый фильтр.\n" +
-                        "Фонарик (лучше использовать налобный, чтобы обе руки оставались свободными).",    published = "22 мая в 10:15",
+                        "Фонарик (лучше использовать налобный, чтобы обе руки оставались свободными).",
+                published = "22 мая в 10:15",
                 likedByMe = false,
                 likes = 342,
                 shares = 89,
@@ -213,7 +215,8 @@ class PostRepositorySharedPrefsImpl(private val context: Context) : PostReposito
                         "неравномерная работа двигателя;\n" +
                         "громкие и резкие хлопки в системе глушителя;\n" +
                         "резкий запах бензина.\n" +
-                        "Не обязательно менять карбюратор на точно такой же — некоторые фирмы производят более экономичные, мощные и тихие аналоги.",    published = "23 мая в 09:42",
+                        "Не обязательно менять карбюратор на точно такой же — некоторые фирмы производят более экономичные, мощные и тихие аналоги.",
+                published = "23 мая в 09:42",
                 likedByMe = true,
                 likes = 1250,
                 shares = 420,
